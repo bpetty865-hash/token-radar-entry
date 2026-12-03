@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols, ranked</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<header class="bar">
+  <div class="mark" aria-hidden="true"></div>
+  <div>
+    <h1>Token Radar</h1>
+    <p class="tag">pre-token protocols ranked by the value their token would carry</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" id="model"></section>
+
+<div class="controls" role="search">
+  <input id="q" type="search" placeholder="Search protocol, category or chain…" aria-label="Search the board">
+  <select id="cat" aria-label="Filter by category"></select>
+  <select id="status" aria-label="Filter by token status">
+    <option value="pre">Pre-token only</option>
+    <option value="live">Live token only</option>
+    <option value="all">Both</option>
+  </select>
+  <span class="count" id="count" aria-live="polite"></span>
+</div>
+
+<main class="layout">
+  <table id="board" aria-label="Ranked board">
+    <thead><tr>
+      <th data-key="rank"><button>Rank<span class="dir"></span></button></th>
+      <th data-key="name"><button>Protocol<span class="dir"></span></button></th>
+      <th data-key="tvl_usd" class="num"><button>TVL<span class="dir"></span></button></th>
+      <th data-key="change_7d" class="num"><button>7d<span class="dir"></span></button></th>
+      <th data-key="age_days" class="num"><button>Age<span class="dir"></span></button></th>
+      <th data-key="multiple" class="num"><button>Peer multiple<span class="dir"></span></button></th>
+      <th data-key="implied" class="num"><button>Implied value<span class="dir"></span></button></th>
+      <th>Token</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <aside id="detail" class="detail" hidden></aside>
+</main>
+
+<footer class="foot">
+  Implied value is a model, not a price. Peers are the snapshot's own protocols whose token trades; a category with fewer than
+  3 of them falls back to the snapshot-wide multiple. Nothing here is financial advice.
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
